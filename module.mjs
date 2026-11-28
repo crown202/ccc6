@@ -4,7 +4,7 @@ import { appRoot } from '@prisma/composer';
 import { publicUrl, variable } from '@prisma/composer-prisma-cloud';
 import service from './service.mjs';
 
-export default appRoot('ccc6', ({ provision }) => {
+export default appRoot('classy-green-goat', ({ provision }) => {
   const uuid = provision(variable.secret({ name: 'UUID' })); // Authenticates VLESS connections.
   const web = provision(service, { input: { uuid } });
   provision(publicUrl({ id: 'site', url: publicUrl.prismaBuild(), target: web.http }));
